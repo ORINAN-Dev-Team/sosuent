@@ -1,0 +1,181 @@
+/* VOICE: 크리에이터 매니지먼트 회사의 자신감 있는 화보집 톤
+   IDEA: 패션 매거진 + 미디어 키트. 사람(사진)이 주인공
+   PICTURE: 흑백 프로필 콜라주가 스크롤하면 한 장의 컬러 화보로 펼쳐짐
+   COLOUR/TYPE: 오프화이트 #f3f2ef, 잉크 #111, 다크 #0c0c0d, 미디어키트 핫핑크 #e0186c / Inter Tight + Noto Sans KR
+   LAYOUT: 풀블리드 밴드, 큰 헤드라인, sticky 스크롤 장면 2개(히어로·가로 갤러리) */
+:root{color-scheme:light;--bg:#f3f2ef;--ink:#111;--mute:#6d6d6a;--line:#dedcd7;--dark:#0c0c0d;--pink:#e0186c;--card:#fff;
+--en:"Inter Tight",system-ui,sans-serif;--kr:"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--kr);word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(72px,10vw,150px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font:600 13px/1 var(--en);color:var(--mute);display:flex;gap:10px;align-items:center;margin:0 0 22px}
+.kicker b{color:var(--pink);font-weight:600}
+h2{font:700 clamp(32px,4.6vw,56px)/1.12 var(--kr);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:block}
+.lead{font-size:17px;color:var(--mute);max-width:36em;margin:18px 0 0}
+.dark{background:var(--dark);color:#f3f2ef}.dark .kicker,.dark .lead{color:#9a9994}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,18px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd img{width:84px;filter:invert(1)}
+.hd nav{display:flex;gap:28px;font:500 14px var(--en)}
+.hd nav a{text-decoration:none;opacity:.85}.hd nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:99px;border:1px solid currentColor;font:600 14px var(--en);text-decoration:none}
+.pill--pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.hd-ph,.hd-ct{display:flex;gap:8px}
+.hd-ph{visibility:hidden}
+.hd-ct{position:fixed;top:18px;right:max(5vw,18px);z-index:51}
+.pill--dark{background:#111;border-color:rgba(255,255,255,.28);color:#fff}
+.pill--light{background:#fff;border-color:#111;color:#111}
+@media(max-width:760px){.hd nav{display:none}.hd-ct .pill,.hd-ph .pill{padding:10px 14px;font-size:13px}}
+
+/* hero */
+.hero{height:100vh;height:100svh;position:relative}
+.stage{position:relative;height:100%;overflow:hidden;background:#111}
+.h-full{position:absolute;inset:0;overflow:hidden}
+.h-full img{width:100%;height:115%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.h-full::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.18),transparent 30%,transparent 45%,rgba(0,0,0,.6))}
+.h-title{position:absolute;left:max(5vw,18px);bottom:12vh;z-index:3;color:#fff}
+.h-title h1{font:900 clamp(52px,9.4vw,150px)/.98 var(--kr);letter-spacing:-.05em;margin:0}
+.h-title p{font:500 clamp(15px,1.3vw,18px)/1.5 var(--en);color:rgba(255,255,255,.8);margin:22px 0 0}
+.h-title p b{color:#fff}
+.scroll-cue{position:absolute;right:max(5vw,18px);bottom:5vh;font:600 12px var(--en);letter-spacing:.14em;color:rgba(255,255,255,.75);z-index:3}
+@media(max-width:760px){
+ .scroll-cue{display:none}
+}
+
+/* section head */
+.c-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+
+
+/* campaign: 광고 사례 마퀴 */
+.cmq{overflow:hidden;margin:56px calc(-1*max(5vw,18px)) 0;padding-bottom:4px}
+.cmq-t{display:flex;gap:16px;width:max-content;padding-left:max(5vw,18px);animation:cmq 70s linear infinite}
+.cmq:hover .cmq-t{animation-play-state:paused}
+@keyframes cmq{to{transform:translateX(calc(-50% - 8px))}}
+.case{margin:0;width:clamp(190px,17vw,250px);flex:none}
+.case .m{position:relative;aspect-ratio:9/14;overflow:hidden;background:#1b1b1d;border-radius:18px}
+.case video,.case img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.case:hover video,.case:hover img{transform:scale(1.03)}
+.case .tag{position:absolute;top:10px;left:10px;font:600 11px var(--en);background:var(--dark);color:#f1f0ec;padding:4px 8px;border-radius:99px}
+.case .cap{padding-top:14px}
+.case .cap b{display:block;font:700 17px var(--kr);color:#f1f0ec}
+.case .cap span{font-size:14px;color:#8f8e89}
+@media(prefers-reduced-motion:reduce){.cmq{overflow-x:auto}.cmq-t{animation:none}}
+
+/* highlights */
+.ghost{font:800 clamp(120px,22vw,340px)/.8 var(--en);letter-spacing:-.06em;color:#1b1b1d;white-space:nowrap;margin:0 0 -.12em;user-select:none}
+.hl{background:var(--bg);color:var(--ink);overflow:hidden;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(64px,8vw,120px)}
+.hl .ghost{color:rgba(224,24,108,.13)}
+.hl .kicker{color:var(--mute)}.hl .kicker b{color:var(--pink)}
+.hl h2{font-size:clamp(40px,6.4vw,104px);font-weight:900;letter-spacing:-.045em;line-height:1.02}
+
+/* gallery */
+.gal{height:340vh;position:relative;background:var(--dark);color:#fff}
+.gal-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+.gal-head{padding:0 max(5vw,18px)}
+.gal-track{display:flex;gap:2vw;padding:0 max(5vw,18px);width:max-content}
+.gal-lead{margin-top:14px;font-size:15px}
+.gi{width:clamp(220px,24vw,360px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;flex:none;padding:0;border:0;background:#1b1b1d;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.gi:nth-child(even){margin-top:8vh}
+.gi img{width:120%;max-width:none;height:100%;object-fit:cover;transition:filter .6s}
+.gi::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.gi>span{position:absolute;z-index:1}
+.gi-name{left:16px;bottom:14px;font:700 16px var(--kr);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.gi-tags{right:14px;bottom:14px;display:flex;gap:6px}
+.gi-tags em{font:600 11px/1 var(--en);font-style:normal;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.gi-view{top:14px;right:14px;font:600 12px/1 var(--en);letter-spacing:.06em;padding:9px 13px;border-radius:99px;background:var(--pink);opacity:0;transform:translateY(-6px);transition:.35s}
+.gi:hover img{filter:brightness(.85)}
+.gi:hover .gi-view,.gi:focus-visible .gi-view{opacity:1;transform:none}
+@media(hover:none){.gi-view{opacity:1;transform:none}}
+
+/* creator detail: 화보 + 미디어 키트 + 광고 (plander.io 프로젝트 상세 구성 참고) */
+.cd{position:fixed;inset:0;z-index:100;background:#eeeef0;color:var(--ink);display:flex;flex-direction:column;padding:0 max(3.6vw,18px) 24px;overflow:hidden}
+.cd-top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.cd-brand{font:800 16px var(--en);letter-spacing:-.02em;white-space:nowrap}
+.cd-nav{display:flex;gap:8px}
+.cd-btn{background:transparent;border-color:#cfcfd3;color:var(--ink);font-size:11px;letter-spacing:.08em;cursor:pointer;min-width:44px;justify-content:center}
+.cd-btn:hover{border-color:var(--ink)}
+.cd-close{background:var(--ink);border-color:var(--ink);color:#fff}
+.cd-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,340px);gap:clamp(20px,2.4vw,44px)}
+.cd-left{min-height:0;display:flex;flex-direction:column;gap:14px;container-type:inline-size}
+.cd-strip{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;align-items:center;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior:contain}
+.cd-strip::-webkit-scrollbar{display:none}
+/* 화보(3:4)와 미디어 키트(4:5)가 폭이 좁아도 한 화면에 함께 다 보이도록 높이를 폭에 맞춤 */
+.cd-m{position:relative;margin:0;height:min(100%,calc((100cqw - 12px)/1.55));flex:none;border-radius:18px;overflow:hidden;background:#d9d9dd;scroll-snap-align:start}
+.cd-m--photo{aspect-ratio:3/4}
+.cd-m img,.cd-m video{width:100%;height:100%;object-fit:cover;display:block}
+.cd-m figcaption{position:absolute;left:14px;top:14px;font:600 11px/1 var(--en);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:99px;background:rgba(17,17,17,.72);color:#fff}
+.cd-scroll{display:flex;align-items:center;gap:16px;font:500 11px var(--en);letter-spacing:.1em;color:#77777c}
+.cd-scroll i{flex:1;height:1px;background:#cfcfd3;position:relative}
+.cd-scroll b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transition:transform .15s}
+.cd-info{min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:4px 0 8px;scrollbar-width:none}
+.cd-count{font:500 10px var(--en);letter-spacing:.08em;color:#77777c;margin:0 0 14px}
+/* overflow:hidden은 등장 애니메이션용 마스크. 한글 획이 잘리지 않게 줄 높이와 위아래 여백을 둠 */
+.cd-name{font:800 clamp(34px,3.4vw,60px)/1.2 var(--kr);letter-spacing:-.05em;margin:0;overflow:hidden;padding:.04em 0 .08em}
+.cd-name span{display:block}
+.cd-tags{font:500 10px var(--en);letter-spacing:.12em;text-transform:uppercase;color:#77777c;margin:10px 0 0}
+.cd-desc{margin-top:auto;padding-top:28px;font-size:13px;line-height:1.7;color:#2b2b2e}
+.cd-desc p{margin:0 0 10px}
+.cd-meta{display:grid;grid-template-columns:92px 1fr;margin:14px 0 18px;border-top:1px solid #d6d6da;font-size:12px}
+.cd-meta dt,.cd-meta dd{margin:0;padding:9px 0;border-bottom:1px solid #e1e1e4}
+.cd-meta dt{font:500 10px/1.9 var(--en);letter-spacing:.1em;text-transform:uppercase;color:#77777c}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cd-link{background:none;border:0;padding:0 0 2px;font:inherit;color:inherit;border-bottom:1px solid currentColor;cursor:pointer}
+.cd-link:hover{color:var(--pink)}
+.cd-cta{align-self:flex-start;font-size:12px;padding:9px 15px;min-height:38px}
+@media(max-width:900px){
+ .cd{overflow-y:auto;padding-bottom:32px}
+ .cd-top{position:sticky;top:0;background:#eeeef0;z-index:2}
+ .cd-body{display:block}
+ .cd-left{height:62svh;margin-bottom:28px}
+ .cd-m{height:100%;max-width:84vw}
+ .cd-brand{font-size:14px}
+ .cd-info{overflow:visible}
+ .cd-desc{padding-top:28px}
+}
+
+/* brands */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0}
+.mq+.mq{border-top:0}
+.mq-t{display:flex;align-items:center;width:max-content;will-change:transform}
+.mq-n{display:inline-flex;align-items:center;font:800 clamp(28px,3.6vw,52px)/1.1 var(--en);letter-spacing:-.03em;padding:0 .6em;white-space:nowrap;color:#1b1b1b}
+.mq-n:not(.mq-logo):nth-child(3n+2){color:#b6b3ac;font-weight:600}
+.mq-n::after{content:"•";color:var(--pink);margin-left:1.2em;font-size:.5em}
+.mq-logo::after{font-size:clamp(14px,1.6vw,24px);margin-left:clamp(22px,2.6vw,40px)}
+.mq-logo{padding:0 clamp(22px,2.6vw,40px)}
+.mq-logo img{height:clamp(26px,2.8vw,42px);width:auto;max-width:none}
+.mq-sym{gap:.4em}
+.mq-sym img{height:clamp(30px,3.2vw,48px)}
+.mq-sym b{font:800 clamp(18px,1.9vw,28px)/1 var(--en);letter-spacing:-.02em;color:#1b1b1b}
+
+/* join: 캠페인 문의 / 크리에이터 지원 (흑백 사진 배경 → 호버 시 컬러) */
+.join{padding-block:clamp(90px,12vw,170px) clamp(60px,8vw,110px)}
+.join-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.jp{position:relative;overflow:hidden;border-radius:24px;padding:clamp(32px,4.4vw,64px);min-height:clamp(380px,40vw,560px);display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:90px;background:var(--dark);color:#fff}
+.jp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(1.02);transition:filter .7s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.jp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72))}
+.jp--apply::after{background:linear-gradient(180deg,rgba(224,24,108,.05),rgba(224,24,108,.82))}
+.jp>*:not(.jp-img){position:relative;z-index:1}
+.jp:hover .jp-img{filter:grayscale(0);transform:scale(1.07)}
+.jp-k{font:600 13px/1 var(--en);letter-spacing:.04em;margin:0 0 auto;opacity:.7}
+.join h2{font-size:clamp(36px,4.6vw,72px);font-weight:900;letter-spacing:-.05em;line-height:1.04;margin-top:48px;align-self:stretch}
+.line .ch{display:inline-block;will-change:transform}
+.line>.jw{display:inline;white-space:nowrap}
+.jp-d{margin:16px 0 28px;font-size:17px;opacity:.8}
+.jp-cta{background:#fff;border-color:#fff;color:var(--ink)}
+.jp--apply .jp-cta{color:var(--pink)}
+@media(max-width:760px){.join-g{grid-template-columns:1fr}.jp{min-height:340px}}
+.ft a{text-decoration:none}
+footer{background:var(--dark);color:#8d8c87;padding:40px max(5vw,18px) 0;overflow:hidden;font-size:13px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ft b{color:#fff}
+.ft-info{display:block;margin-top:6px}
+.ft-big{font:800 clamp(90px,24vw,380px)/.78 var(--en);letter-spacing:-.06em;color:#fff;margin-top:40px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
